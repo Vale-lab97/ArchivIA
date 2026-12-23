@@ -2,6 +2,7 @@
 
 namespace App\Filament\Widgets;
 
+use App\Models\Busta;
 use App\Models\Documento;
 use App\Models\Fascicolo;
 use App\Models\Metadata;
@@ -20,9 +21,11 @@ class DocumentiOverview extends StatsOverviewWidget
         return [
             //
             Stat::make('Documenti', Documento::count()),
+            Stat::make('Buste', Busta::count()),
             Stat::make('Fascicoli', Fascicolo::count()),
             Stat::make('Metadata', Metadata::count()),
             Stat::make('Media Metadata', $mediaMetaDoc),
+
             
         ];
     }
