@@ -11,6 +11,7 @@ class Busta extends Model
     //
     protected $fillable = [
         'id',
+        'numero',
     ];
 
     public function fascicolo(): HasMany

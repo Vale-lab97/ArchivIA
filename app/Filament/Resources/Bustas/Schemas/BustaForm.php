@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Bustas\Schemas;
 
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class BustaForm
@@ -11,6 +12,7 @@ class BustaForm
         return $schema
             ->components([
                 //
+                TextInput::make('numero'),
             ]);
     }
 }

@@ -39,6 +39,7 @@ class FascicoloResource extends Resource
     {
         return [
             //
+            BustaRelationManager::class,
         ];
     }
 
