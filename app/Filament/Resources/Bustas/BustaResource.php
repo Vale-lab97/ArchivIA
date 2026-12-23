@@ -22,6 +22,8 @@ class BustaResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'Busta';
 
+    protected static ?string $pluralModelLabel = 'Busta';
+
     public static function form(Schema $schema): Schema
     {
         return BustaForm::configure($schema);
