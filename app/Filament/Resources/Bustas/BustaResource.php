@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Bustas;
 use App\Filament\Resources\Bustas\Pages\CreateBusta;
 use App\Filament\Resources\Bustas\Pages\EditBusta;
 use App\Filament\Resources\Bustas\Pages\ListBustas;
+use App\Filament\Resources\Bustas\RelationManagers\FascicoloRelationManager;
 use App\Filament\Resources\Bustas\Schemas\BustaForm;
 use App\Filament\Resources\Bustas\Tables\BustasTable;
 use App\Models\Busta;
@@ -38,6 +39,7 @@ class BustaResource extends Resource
     {
         return [
             //
+            
         ];
     }
 
