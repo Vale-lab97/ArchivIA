@@ -28,5 +28,10 @@ class Fascicolo extends Model
         return $this->belongsToMany(Contribuente::class);
     }
 
+    public function busta(): BelongsToMany
+    {
+        return $this->belongsToMany(Busta::class);
+    }
+
     
 }
