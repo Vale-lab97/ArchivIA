@@ -18,7 +18,7 @@ class BustaResource extends Resource
 {
     protected static ?string $model = Busta::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Envelope;
 
     protected static ?string $recordTitleAttribute = 'Busta';
 
