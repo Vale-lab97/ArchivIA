@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Filament\Resources\Bustas\Pages;
+
+use App\Filament\Resources\Bustas\BustaResource;
+use Filament\Actions\DeleteAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditBusta extends EditRecord
+{
+    protected static string $resource = BustaResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            DeleteAction::make(),
+        ];
+    }
+}
