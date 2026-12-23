@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Fascicolos;
 use App\Filament\Resources\Fascicolos\Pages\CreateFascicolo;
 use App\Filament\Resources\Fascicolos\Pages\EditFascicolo;
 use App\Filament\Resources\Fascicolos\Pages\ListFascicolos;
+use App\Filament\Resources\Fascicolos\RelationManagers\BustaRelationManager;
 use App\Filament\Resources\Fascicolos\Schemas\FascicoloForm;
 use App\Filament\Resources\Fascicolos\Tables\FascicolosTable;
 use App\Models\Fascicolo;
