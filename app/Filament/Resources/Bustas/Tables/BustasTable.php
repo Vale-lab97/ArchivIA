@@ -15,7 +15,8 @@ class BustasTable
         return $table
             ->columns([
                 //
-                TextColumn::make('id')
+                TextColumn::make('id'),
+                TextColumn::make('numero')
             ])
             ->filters([
                 //
