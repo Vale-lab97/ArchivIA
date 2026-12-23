@@ -37,8 +37,8 @@ class MetadataRelationManager extends RelationManager
                     ->label('Metadato')
                     ->searchable(),
 
-                TextColumn::make('allowed_values')
-                    ->label('Valore'),
+            /*     TextColumn::make('allowed_values')
+                    ->label('Valore'), */
 
                 TextColumn::make('pivot.valori_ammessi')
                     ->label('Valore'),
