@@ -11,8 +11,10 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\ToggleButtons;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -45,7 +47,7 @@ class DocumentoRelationManager extends RelationManager
                     ->label('Tipologia')
                     ->relationship(name: 'tipologia', titleAttribute: 'tipologia_documento'),
                 Select::make('contribuente')
-                    ->label('Contribuente')
+                    ->label('contribuente')
                     ->relationship(name: 'contribuente', titleAttribute: 'nome')
                     ->createOptionForm([
                         TextInput::make('nome')
@@ -58,15 +60,11 @@ class DocumentoRelationManager extends RelationManager
 
                     //->getOptionLabelFromRecordUsing(fn(Model $record): string => "{$record->nome} {$record->cognome}")
                     ->preload(),
-                Select::make('allowed_values')
-                    ->label('Metadato'),
+                /*  Select::make('allowed_values')
+                    ->label('Metadato'), */
                 Select::make('id_user')
                     ->label('User')
-                    ->relationship(
-                        name: 'user',
-                        titleAttribute: 'name',
-                        modifyQueryUsing: fn(Builder $query) => $query->where('id', Auth::id())
-                    ),
+                    ->relationship(name: 'user', titleAttribute: 'name', modifyQueryUsing: fn(Builder $query) => $query->where('id', Auth::id())),
             ]);
     }
 
@@ -87,9 +85,8 @@ class DocumentoRelationManager extends RelationManager
                     ->label('tipologia documento'),
                 TextColumn::make('user.name')
                     ->label('User'),
-                TextColumn::make('contribuente.cognome')
-                    ->label('Contribuente')
-
+                TextColumn::make('contribuente.nome')
+                    ->label('Contribuente'),
             ])
             ->headerActions([
                 CreateAction::make(),
