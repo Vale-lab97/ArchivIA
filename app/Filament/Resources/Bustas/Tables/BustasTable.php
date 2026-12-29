@@ -17,6 +17,8 @@ class BustasTable
                 //
                 TextColumn::make('id'),
                 TextColumn::make('numero')
+                    ->label('numero busta'),
+                TextColumn::make('consistenza')
             ])
             ->filters([
                 //

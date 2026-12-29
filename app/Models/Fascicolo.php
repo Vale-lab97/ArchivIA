@@ -13,6 +13,8 @@ class Fascicolo extends Model
     //
     use SoftDeletes;
     protected $fillable = [
+        'id',
+        'id_busta',
         'numero',
         'data'
     ];
@@ -20,7 +22,7 @@ class Fascicolo extends Model
 
     public function documento(): HasMany
     {
-        return $this->hasMany(Documento::class);
+        return $this->hasMany(Documento::class , 'id_fascicolo');//id_fascicolo
     }
 
     public function contribuente() :BelongsToMany 
@@ -28,9 +30,9 @@ class Fascicolo extends Model
         return $this->belongsToMany(Contribuente::class);
     }
 
-    public function busta(): BelongsToMany
+    public function busta(): BelongsTo
     {
-        return $this->belongsToMany(Busta::class);
+        return $this->belongsTo(Busta::class , 'id_busta');
     }
 
     

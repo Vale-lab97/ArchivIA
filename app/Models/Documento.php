@@ -33,9 +33,9 @@ class Documento extends Model
     }
 
     /* relazioni */
-    public function fascicoli(): BelongsTo
+    public function fascicolo(): BelongsTo
     {
-        return $this->belongsTo(Fascicolo::class);
+        return $this->belongsTo(Fascicolo::class , 'id_documento') ; //'id_documento'
     }
 
     public function tipologia(): BelongsTo

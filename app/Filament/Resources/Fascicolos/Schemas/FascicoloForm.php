@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Fascicolos\Schemas;
 
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -12,9 +13,15 @@ class FascicoloForm
     {
         return $schema
             ->components([
-            //documento
-            TextInput::make('numero'),
-            DatePicker::make('data'),
-        ]);
+                //documento
+                TextInput::make('numero')
+                    ->required(),
+                DatePicker::make('data')
+                    ->required(),
+                Select::make('id_busta')
+                    ->label('Busta')
+                    ->required()
+                    ->relationship(name: 'busta', titleAttribute: 'numero'),
+            ]);
     }
 }

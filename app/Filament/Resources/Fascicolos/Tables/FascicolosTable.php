@@ -15,8 +15,11 @@ class FascicolosTable
         return $table
             ->columns([
                 //
-                TextColumn::make('numero'),
+                TextColumn::make('numero')
+                    ->label('numero fascicolo'),
                 TextColumn::make('data'),
+                TextColumn::make('busta.numero')
+                    ->label('Busta')
             ])
             ->filters([
                 //

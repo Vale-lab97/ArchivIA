@@ -12,7 +12,10 @@ class BustaForm
         return $schema
             ->components([
                 //
-                TextInput::make('numero'),
-            ]);
+                TextInput::make('numero')
+                ->required()
+               /*  TextInput::make('consistenza')
+                    ->required(),*/
+                ]); 
     }
 }

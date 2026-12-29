@@ -45,12 +45,10 @@ class MetadataRelationManager extends RelationManager
             ])
             ->headerActions([
                 CreateAction::make(),
-
                 AttachAction::make()
                     ->preloadRecordSelect()
                     ->schema(fn(AttachAction $action): array => [
                         $action->getRecordSelect(),
-
                         TextInput::make('valori_ammessi')
                             ->label('Valore')
                             ->required(),
