@@ -15,7 +15,9 @@ class FascicoloForm
             ->components([
                 //documento
                 TextInput::make('numero')
-                    ->required(),
+                    ->required()
+                    ->unique()
+                    ->validationMessages(['unique' => 'attributo già registrato']),
                 DatePicker::make('data')
                     ->required(),
                 Select::make('id_busta')
