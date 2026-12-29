@@ -14,6 +14,8 @@ class BustaForm
                 //
                 TextInput::make('numero')
                 ->required()
+                ->unique()
+                ->validationMessages(['unique' => 'attributo già registrato']),
                /*  TextInput::make('consistenza')
                     ->required(),*/
                 ]); 
