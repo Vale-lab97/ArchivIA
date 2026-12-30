@@ -9,6 +9,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
@@ -37,8 +38,9 @@ class DocumentosTable
                     ->state(fn(Documento $record): string => $record->contribuente
                     ->map(fn(Model $contribuente): string => ("{$contribuente->nome} {$contribuente->cognome}"))
                     ->filter()
-                    ->join(', '))
-                //TextColumn::make('Allegati')
+                    ->join(', ')),
+                ImageColumn::make('allegati')
+                    ->label('Allegati')
             ])
             ->filters([
                 //
