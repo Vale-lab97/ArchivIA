@@ -50,7 +50,8 @@ class DocumentoForm
                     ->multiple()
                     ->downloadable()
                     ->openable()
-                    ->acceptedFileTypes(['application/pdf']),
+                    //->acceptedFileTypes(['application/pdf'])
+                    ->mimeTypeMap(['pdf' => 'application/pdf']),
                 //KeyValue::make('meta'),
             ]);
     }
