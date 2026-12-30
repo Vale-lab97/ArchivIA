@@ -20,7 +20,7 @@ class ContribuentesTable
                 TextColumn::make('cognome')
                 ->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('data_nascita')
-                    ->label('Data')
+                    ->label('Data di nascita')
                     ->date('d/m/Y')
                 ->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('created_at')

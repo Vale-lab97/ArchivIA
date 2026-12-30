@@ -29,7 +29,7 @@ class FascicoliRelationManager extends RelationManager
                     ->required()
                     ->maxLength(20),
                 DatePicker::make('data')
-                    ->displayFormat('d/m/Y')
+                    ->date('d/m/Y')
                     ->required()
             ]);
     }

@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Fascicolos\RelationManagers;
 
 use App\Models\Documento;
 use App\Filament\Resources\Documentos\DocumentoResource;
+use App\Models\Metadata;
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
@@ -15,6 +16,7 @@ use Filament\Forms\Components\ToggleButtons;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\SelectColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -35,13 +37,13 @@ class DocumentoRelationManager extends RelationManager
                     ->required()
                     ->maxLength(20),
                 DatePicker::make('data')
-                    ->displayFormat('d/m/Y')
+                    ->date('d/m/Y')
                     ->required(),
                 TextInput::make('oggetto')
                     ->required()
                     ->maxLength(20),
                 DatePicker::make('data_scansione')
-                    ->displayFormat('d/m/Y')
+                    ->date('d/m/Y')
                     ->required(),
                 Select::make('id_tipologiaDocumento')
                     ->label('Tipologia')
@@ -49,6 +51,7 @@ class DocumentoRelationManager extends RelationManager
                 Select::make('contribuente')
                     ->label('contribuente')
                     ->relationship(name: 'contribuente', titleAttribute: 'nome')
+                    ->getOptionLabelFromRecordUsing(fn(Model $record): string => "{$record->nome} {$record->cognome}")
                     ->createOptionForm([
                         TextInput::make('nome')
                             ->required(),
@@ -56,12 +59,10 @@ class DocumentoRelationManager extends RelationManager
                             ->required(),
                         DatePicker::make('data_nascita')
                             ->required()
-                    ])
-
-                    //->getOptionLabelFromRecordUsing(fn(Model $record): string => "{$record->nome} {$record->cognome}")
-                    ->preload(),
-                /*  Select::make('allowed_values')
-                    ->label('Metadato'), */
+                    ]),
+                Select::make('metadata')
+                    ->label('Metadato')
+                    ->relationship(name: 'metadata', titleAttribute: 'label'),
                 Select::make('id_user')
                     ->label('User')
                     ->relationship(name: 'user', titleAttribute: 'name', modifyQueryUsing: fn(Builder $query) => $query->where('id', Auth::id())),
@@ -73,20 +74,30 @@ class DocumentoRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-
             ->recordTitleAttribute('numero')
             ->columns([
-                TextColumn::make('data'),
+                TextColumn::make('numero'),
+                TextColumn::make('data')
+                    ->date('d/m/Y'),
                 TextColumn::make('oggetto')
                     ->searchable(),
                 TextColumn::make('data_scansione')
+                    ->label('Data scansione')
+                    ->date('d/m/Y')
                     ->searchable(),
                 TextColumn::make('id_tipologiaDocumento')
                     ->label('tipologia documento'),
                 TextColumn::make('user.name')
-                    ->label('User'),
+                    ->label('user'),
+                /* TextColumn::make('contribuente.nome')
+                    ->label('Contribuente'), */
                 TextColumn::make('contribuente.nome')
-                    ->label('Contribuente'),
+                    ->label('Contribuenti'),
+                TextColumn::make('metadata.label')
+                    ->label('Metadato')
+                    ->searchable(),
+                TextColumn::make('pivot.valori_ammessi')
+                ->label('Valore')
             ])
             ->headerActions([
                 CreateAction::make(),
@@ -94,9 +105,10 @@ class DocumentoRelationManager extends RelationManager
 
             ->recordActions([
                 EditAction::make()
-                    ->label('Modifica')
-                    ->url(fn(Documento $record): string => DocumentoResource::getUrl('edit', ['record' => $record])),
+                ->url(fn(Documento $record): string => DocumentoResource::getUrl('edit', ['record' => $record])),
                 DeleteAction::make(),
             ]);
     }
 }
+/* ->options(Metadata::query()->pluck('label', 'name'))
+->searchableOptions() */

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Documentos\Tables;
 
+use Illuminate\Database\Eloquent\Model;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -30,7 +31,9 @@ class DocumentosTable
                 TextColumn::make('metadata.label')
                     ->label('Metadata')
                     ->listWithLineBreaks(),
-                TextColumn::make('Allegati')
+                TextColumn::make('contribuente.nome')
+                    ->label('Contribuente')
+                //TextColumn::make('Allegati')
             ])
             ->filters([
                 //

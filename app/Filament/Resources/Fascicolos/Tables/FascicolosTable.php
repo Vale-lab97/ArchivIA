@@ -19,7 +19,7 @@ class FascicolosTable
                     ->label('numero fascicolo'),
                 TextColumn::make('data'),
                 TextColumn::make('busta.numero')
-                    ->label('Busta')
+                    ->label('busta numero')
             ])
             ->filters([
                 //
