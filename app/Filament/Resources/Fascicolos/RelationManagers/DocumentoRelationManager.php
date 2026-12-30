@@ -93,15 +93,22 @@ class DocumentoRelationManager extends RelationManager
                     ->label('Contribuente'), */
                 TextColumn::make('contribuente')
                     ->label('Contribuenti')
-                    ->state(fn (Documento $record): string => $record->contribuente
-                        ->map(fn (Model $contribuente): string => ("{$contribuente->nome} {$contribuente->cognome}"))
-                        ->join(',')
-                        ),
+                    ->state(
+                        fn(Documento $record): string => $record->contribuente
+                            ->map(fn(Model $contribuente): string => ("{$contribuente->nome} {$contribuente->cognome}"))
+                            ->join(',')
+                    ),
                 TextColumn::make('metadata.label')
                     ->label('Metadato')
-                    ->searchable(),
-                TextColumn::make('pivot.valori_ammessi')
-                ->label('Valore')
+                    ->state(fn(Documento $record): string => $record->metadata
+                        ->pluck('label')
+                        ->join(', ')),
+
+                TextColumn::make('metadata')
+                    ->label('Valore')
+                    ->state(fn(Documento $record): string => $record->metadata
+                        ->map(fn($metadata)=> $metadata->pivot->valori_ammessi)
+                        ->join(', ')),
             ])
             ->headerActions([
                 CreateAction::make(),
@@ -109,7 +116,7 @@ class DocumentoRelationManager extends RelationManager
 
             ->recordActions([
                 EditAction::make()
-                ->url(fn(Documento $record): string => DocumentoResource::getUrl('edit', ['record' => $record])),
+                    ->url(fn(Documento $record): string => DocumentoResource::getUrl('edit', ['record' => $record])),
                 DeleteAction::make(),
             ]);
     }
