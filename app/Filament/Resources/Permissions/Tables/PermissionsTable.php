@@ -31,9 +31,9 @@ class PermissionsTable
                 ->dateTime()
                 ->sortable(),
             ])
-            ->filters([
+           /*  ->filters([
                 TrashedFilter::make(),
-            ])
+            ]) */
             ->recordActions([
                 EditAction::make(),
             ])
