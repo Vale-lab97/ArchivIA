@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Documentos\Tables;
 
+use App\Models\Documento;
 use Illuminate\Database\Eloquent\Model;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -33,6 +34,10 @@ class DocumentosTable
                     ->listWithLineBreaks(),
                 TextColumn::make('contribuente.nome')
                     ->label('Contribuente')
+                    ->state(fn(Documento $record): string => $record->contribuente
+                    ->map(fn(Model $contribuente): string => ("{$contribuente->nome} {$contribuente->cognome}"))
+                    ->filter()
+                    ->join(', '))
                 //TextColumn::make('Allegati')
             ])
             ->filters([

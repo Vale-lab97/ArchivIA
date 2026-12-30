@@ -91,8 +91,12 @@ class DocumentoRelationManager extends RelationManager
                     ->label('user'),
                 /* TextColumn::make('contribuente.nome')
                     ->label('Contribuente'), */
-                TextColumn::make('contribuente.nome')
-                    ->label('Contribuenti'),
+                TextColumn::make('contribuente')
+                    ->label('Contribuenti')
+                    ->state(fn (Documento $record): string => $record->contribuente
+                        ->map(fn (Model $contribuente): string => ("{$contribuente->nome} {$contribuente->cognome}"))
+                        ->filter()
+                        ->join(', ')),
                 TextColumn::make('metadata.label')
                     ->label('Metadato')
                     ->searchable(),
